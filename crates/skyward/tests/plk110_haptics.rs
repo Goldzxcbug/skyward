@@ -10,7 +10,6 @@
 #[path = "../src/haptics/shapes.rs"]
 mod shapes;
 
-use skyward_config::Strength;
 use std::f32::consts::TAU;
 use std::fs;
 use std::path::Path;
@@ -117,13 +116,4 @@ fn a_motor_that_says_nothing_at_all_is_an_error() {
     let started = Instant::now();
     assert!(shapes::resonance(file.to_str().unwrap(), true).is_err());
     assert!(started.elapsed() < Duration::from_millis(500), "a missing file is not waited on");
-}
-
-#[test]
-fn the_slider_spans_the_strengths_each_step_the_same_factor() {
-    let s = Strength { lightest: 0.25, strongest: 1.0 };
-    assert_eq!((shapes::share(&s, 0.0), shapes::share(&s, 1.0)), (0.25, 1.0));
-    assert!((shapes::share(&s, 0.5) - 0.5).abs() < 1e-6);
-    assert!((shapes::share(&s, 0.25) / shapes::share(&s, 0.0) - shapes::share(&s, 1.0) / shapes::share(&s, 0.75)).abs() < 1e-6);
-    assert_eq!((shapes::share(&s, -1.0), shapes::share(&s, 2.0)), (0.25, 1.0), "no further than its ends");
 }

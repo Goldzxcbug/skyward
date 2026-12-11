@@ -8,7 +8,6 @@
 //! driver plays the samples as they are, so the samples are the click.
 
 use anyhow::{anyhow, Context, Result};
-use skyward_config::Strength;
 use std::f32::consts::TAU;
 use std::fs;
 use std::path::Path;
@@ -41,13 +40,6 @@ pub const TICK_SECOND: f32 = 0.79;
 /// full, whatever the slider says: a tick says that the screen went off, and
 /// is quieter than a press.
 pub const TICKS_STRENGTH: f32 = 0.415;
-
-/// The share of a click's full strength at the slider's `position`. The
-/// slider's steps are each the same factor stronger, as the configuration
-/// says, rather than each the same amount.
-pub fn share(strength: &Strength, position: f32) -> f32 {
-    strength.lightest * (strength.strongest / strength.lightest).powf(position.clamp(0.0, 1.0))
-}
 
 /// The swings a click at the slider's `position` is made of.
 pub fn swings(position: f32) -> f32 {

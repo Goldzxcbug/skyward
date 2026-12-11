@@ -31,6 +31,7 @@ fn plk110_discovers_keys_and_all_supplicant_services() {
         .iter()
         .map(|step| match step {
             Step::Start(p) => p.service.path.rsplit('/').next().unwrap(),
+            Step::Drive(driver) => driver.module,
             Step::ServeElements => "OMAPI",
         })
         .collect();
